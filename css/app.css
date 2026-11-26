@@ -23,7 +23,28 @@ html,body{height:100%;overflow:hidden;background:var(--fond);font-family:-apple-
 @media (min-width:460px) and (max-width:900px) and (orientation:portrait){
   #app{max-width:none !important;width:100% !important;margin:0 !important}
   #barre-install,#pave{max-width:none !important;width:100% !important}
-  #bottom-nav{max-width:520px !important}
+
+  /* Barre de menu sur le cote (gauche), verticale, au lieu d'en bas */
+  #bottom-nav{
+    left:12px !important; right:auto !important;
+    top:50% !important; bottom:auto !important;
+    transform:translateY(-50%) !important;
+    width:auto !important; max-width:none !important;
+    flex-direction:column !important;
+    gap:6px !important;
+    padding:12px 8px !important;
+    border-radius:26px !important;
+  }
+  .nav-item{padding:10px 12px !important;}
+  /* Le trait dore passe en bas -> on le met a gauche de l'onglet actif */
+  .nav-item.actif::after{
+    bottom:auto !important; left:-6px !important; top:50% !important;
+    transform:translateY(-50%) !important;
+    width:3px !important; height:20px !important;
+  }
+  /* On laisse de la place a gauche pour la barre laterale */
+  #ecran-accueil{padding-left:76px !important;box-sizing:border-box !important;}
+  #contenu{padding-left:76px !important;box-sizing:border-box !important;}
 }
 #barre-statut{height:calc(var(--haut) + 0px);min-height:44px;background:var(--blanc);display:flex;align-items:flex-end;justify-content:space-between;padding:0 18px 6px;flex-shrink:0}
 #navbar{background:var(--blanc);border-bottom:.5px solid rgba(0,0,0,.12);padding:8px 10px 10px;padding-top:calc(var(--haut) + 8px);display:flex;align-items:center;gap:6px;flex-shrink:0}
