@@ -6051,7 +6051,7 @@ function init() {
   // 2. Service Worker inline : cache l'app pour chargement hors-ligne
   if ("serviceWorker" in navigator) {
     var swCode = [
-      "var CACHE = 'creanature-v4';",
+      "var CACHE = 'creanature-v5';",
       "self.addEventListener('install', function(e){ self.skipWaiting(); });",
       "self.addEventListener('activate', function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ if(k!==CACHE) return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });",
       "self.addEventListener('fetch', function(e){",
